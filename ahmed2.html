@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أفق-Technology — محمد خالد العثماني</title>
+    <meta name="description" content="أفق-Techno موقع تعليمي عملي في تكنولوجيا المعلومات من إعداد محمد خالد العثماني.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS MODERNIZATION (اللمسة الجمالية والسرعة) --- */
+        :root {
+            --primary: #6366f1; /* بنفسجي حديث */
+            --secondary: #a855f7; /* أرجواني */
+            --accent: #10b981; /* أخضر زمردي */
+            --dark-bg: #0f172a; /* كحلي عميق جداً */
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #0f172a); 
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* تحسين سلاسة ظهور الصفحة */
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wrap, .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            animation: fadeInPage 0.8s ease-out;
+        }
+
+        /* التصميم الزجاجي للبطاقات */
+        .card, .hero-card, .site-header, aside, main section, .inspiring-text, .code-snippet {
+            background: var(--glass) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border) !important;
+            border-radius: 20px !important;
+            padding: 25px !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+            margin-bottom: 25px !important;
+        }
+
+        /* الهيدر */
+        .site-header {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1)) !important;
+            text-align: center;
+            border-bottom: 2px solid var(--primary) !important;
+        }
+
+        h1, h2, h3 {
+            background: linear-gradient(to left, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* الأزرار */
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary)) !important;
+            color: white !important;
+            border: none !important;
+            padding: 12px 30px !important;
+            border-radius: 12px !important;
+            font-weight: 600 !important;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3) !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5) !important;
+        }
+
+        /* منطقة الأكواد */
+        textarea {
+            background: rgba(0, 0, 0, 0.4) !important;
+            border: 1px solid var(--glass-border) !important;
+            color: var(--accent) !important;
+            border-radius: 12px !important;
+            padding: 15px !important;
+            font-family: 'Consolas', monospace !important;
+            width: 100%;
+        }
+
+        textarea:focus {
+            border-color: var(--primary) !important;
+            outline: none;
+        }
+
+        iframe {
+            background: white !important;
+            border-radius: 15px !important;
+            border: none !important;
+            width: 100%;
+            height: 400px;
+        }
+
+        /* القوائم الجانبية */
+        nav.main-nav a, .toc a {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            color: var(--text-main) !important;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        nav.main-nav a:hover {
+            background: var(--primary);
+            color: white !important;
+        }
+
+        /* الصور */
+        img {
+            border-radius: 15px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* الإحصائيات */
+        .stat-number {
+            color: var(--primary) !important;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .stat-label { color: var(--text-muted); }
+
+        /* تذييل الصفحة */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        @media(min-width: 900px) {
+            .grid { grid-template-columns: 300px 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+    <header class="site-header">
+        <img src="opo.png" alt="Logo" style="width: 180px; margin-bottom: 20px;">
+        <h1>Technology-أفق</h1>
+        <p>مرجع عملي في تكنولوجيا المعلومات من إعداد <strong>محمد خالد العثماني</strong></p>
+        
+        <div class="card" style="margin-top:20px; background: rgba(0,0,0,0.2) !important;">
+            <strong>نبذة:</strong> محمد خالد العثماني طالب شغوف يطمح لنشر ثقافة البرمجة وإلهام جيل جديد من المبرمجين.
+        </div>
+
+        <nav class="main-nav">
+            <a href="#html">HTML</a>
+            <a href="#css">CSS</a>
+            <a href="#js">JavaScript</a>
+            <a href="#playground">المختبر</a>
+        </nav>
+    </header>
+
+    <div class="grid">
+        <aside class="card">
+            <h3>فهرس المحتوى</h3>
+            <nav class="toc">
+                <a href="#html">البنية الأساسية</a>
+                <a href="#playground">المختبر التفاعلي</a>
+                <a href="#resources">مصادر خارجية</a>
+            </nav>
+        </aside>
+
+        <main>
+            <section class="card">
+                <img src="IT.jpeg" alt="Tech" style="width: 100%; max-height: 400px; object-fit: cover;">
+                <h2>مرحباً أيها المبرمج! 👋</h2>
+                <div class="inspiring-text">
+                    <p class="quote">"البرمجة ليست مجرد كتابة أكواد، إنها فن حل المشكلات"</p>
+                    <p>أنت هنا لتبني المستقبل بسطر برمجي واحد في كل مرة.</p>
+                </div>
+
+                <div class="stats" style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                    <div class="stat-item"><div class="stat-number">10M+</div><div class="stat-label">سطر كود</div></div>
+                    <div class="stat-item"><div class="stat-number">24M</div><div class="stat-label">مطور</div></div>
+                    <div class="stat-item"><div class="stat-number">∞</div><div class="stat-label">فرص</div></div>
+                </div>
+            </section>
+
+            <section id="playground" class="card">
+                <h2>🚀 محرر الأكواد المباشر</h2>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div>
+                        <label><i class="fab fa-html5"></i> HTML</label>
+                        <textarea id="htmlCode" rows="4"><div class="card-demo">
+  <h2>مرحباً بالعالم!</h2>
+  <button onclick="hi()">اضغط هنا</button>
+</div></textarea>
+                    </div>
+                    <div>
+                        <label><i class="fab fa-css3-alt"></i> CSS</label>
+                        <textarea id="cssCode" rows="4">.card-demo { 
+  padding: 20px; 
+  background: #6366f1; 
+  color: white; 
+  border-radius: 10px; 
+  text-align: center; 
+}</textarea>
+                    </div>
+                    <div>
+                        <label><i class="fab fa-js"></i> JavaScript</label>
+                        <textarea id="jsCode" rows="2">function hi() { alert('أهلاً بك في أفق!'); }</textarea>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 20px 0;">
+                    <button class="btn" onclick="runCode()"><i class="fas fa-play"></i> تشغيل الأكواد</button>
+                </div>
+
+                <div class="preview-frame">
+                    <iframe id="preview"></iframe>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 أفق-Techno — محمد خالد العثماني</p>
+        <div style="margin-top: 15px;">
+            <a href="#" style="color: var(--primary); text-decoration: none; margin: 0 10px;">سياسة الخصوصية</a>
+            <a href="#" style="color: var(--primary); text-decoration: none; margin: 0 10px;">اتصل بنا</a>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // الحصول على العناصر
+    const htmlInput = document.getElementById('htmlCode');
+    const cssInput = document.getElementById('cssCode');
+    const jsInput = document.getElementById('jsCode');
+    const preview = document.getElementById('preview');
+
+    function runCode() {
+        const content = `
+            <!DOCTYPE html>
+            <html dir="rtl">
+            <head>
+                <meta charset="UTF-8">
+                <style>
+                    body { font-family: sans-serif; padding: 20px; }
+                    ${cssInput.value}
+                </style>
+            </head>
+            <body>
+                ${htmlInput.value}
+                <script>
+                    try {
+                        ${jsInput.value}
+                    } catch(e) {
+                        console.error(e);
+                    }
+                <\/script>
+            </body>
+            </html>
+        `;
+        preview.srcdoc = content;
+    }
+
+    // تشغيل تلقائي عند التحميل
+    window.onload = runCode;
+</script>
+
+</body>
+</html>
+
