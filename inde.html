@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحدي النهائي | 100 درجة</title>
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --accent: #f093fb;
+            --error: #ff4d4d;
+            --bg: #0b0e14;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0b0e14 100%);
+            color: white; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%; max-width: 500px; text-align: center;
+            background: rgba(255, 255, 255, 0.05); padding: 40px;
+            border-radius: 20px; backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem; margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0,242,254,0.3));
+        }
+
+        .btn-group { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+
+        button {
+            padding: 14px; font-size: 1.1rem; border: none;
+            border-radius: 12px; cursor: pointer; transition: 0.3s;
+            background: rgba(255,255,255,0.08); color: white;
+            border: 1px solid rgba(0, 242, 254, 0.4);
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--primary); box-shadow: 0 0 20px var(--primary);
+            color: #000; transform: translateY(-2px);
+        }
+
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .hidden { display: none; }
+
+        .question-text { font-size: 1.5rem; margin-bottom: 25px; min-height: 70px; line-height: 1.4; }
+
+        .progress { color: var(--accent); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 5px; }
+
+        .feedback { margin-top: 20px; font-weight: bold; height: 30px; font-size: 1.2rem; transition: 0.3s; }
+
+        .score-display { font-size: 4rem; color: var(--primary); margin: 20px 0; text-shadow: 0 0 20px var(--primary); font-weight: bold; }
+
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+<div class="container fade-in" id="main-card">
+    <div id="start-screen">
+        <h1>تحدي العباقرة</h1>
+        <p>10 أسئلة عشوائية تفصلك عن المجد. <br> هل أنت مستعد للـ 100 درجة؟</p>
+        <div class="btn-group">
+            <button onclick="startUniqueGame()">ابدأ التحدي الآن ⚡</button>
+        </div>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+        <div class="progress" id="q-counter">السؤال 1 / 10</div>
+        <div class="question-text" id="q-text"></div>
+        <div class="btn-group" id="options-area"></div>
+        <div class="feedback" id="msg"></div>
+    </div>
+</div>
+
+<script>
+    // بنك أسئلة شامل (مزيج من النوعين)
+    const masterBank = [
+        { q: "ما هي عاصمة اليونان؟", opts: ["روما", "أثينا", "مدريد", "باريس"], a: "أثينا" },
+        { q: "هل الألماس يتكون من الكربون؟", opts: ["صح", "خطأ"], a: "صح" },
+        { q: "أكبر كوكب في المجموعة الشمسية؟", opts: ["الأرض", "زحل", "المشتري", "المريخ"], a: "المشتري" },
+        { q: "هل سور الصين العظيم يمكن رؤيته من القمر؟", opts: ["صح", "خطأ"], a: "خطأ" },
+        { q: "ما هو العنصر الكيميائي O؟", opts: ["ذهب", "أكسجين", "حديد", "نحاس"], a: "أكسجين" },
+        { q: "هل صوت الرعد يحدث قبل البرق؟", opts: ["صح", "خطأ"], a: "خطأ" },
+        { q: "كم عدد ألوان قوس قزح؟", opts: ["5", "6", "7", "8"], a: "7" },
+        { q: "هل الحوت الأزرق من الأسماك؟", opts: ["صح", "خطأ"], a: "خطأ" },
+   { q: "هل صوت الرعد يحدث قبل البرق؟", opts: ["صح", "خطأ"], a: "صح" },
+        { q: "ما هو أسرع كائن على الأرض؟", opts: ["الأسد", "الفهد", "الغزال", "الصقر"], a: "الفهد" },
+        { q: "هل الرقم 7 عدد أولي؟", opts: ["صح", "خطأ"], a: "صح" },
+        { q: "أين تقع الكعبة المشرفة؟", opts: ["المدينة", "مكة", "القدس", "عمان"], a: "مكة" },
+        { q: "هل الذهب ينجذب للمغناطيس؟", opts: ["صح", "خطأ"], a: "خطأ" }
+    ];
+
+    let gameQuestions = [];
+    let currentIdx = 0;
+    let totalScore = 0;
+
+    function startUniqueGame() {
+        // خلط الأسئلة واختيار 10 عشوائية في كل مرة
+        gameQuestions = masterBank.sort(() => 0.5 - Math.random()).slice(0, 10);
+        currentIdx = 0;
+        totalScore = 0;
+
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const data = gameQuestions[currentIdx];
+        document.getElementById('q-counter').innerText = `السؤال ${currentIdx + 1} / 10`;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('msg').innerText = "";
+        
+        const area = document.getElementById('options-area');
+        area.innerHTML = "";
+
+        data.opts.forEach(choice => {
+            const btn = document.createElement('button');
+            btn.innerText = choice;
+            btn.onclick = () => processAnswer(choice, data.a);
+            area.appendChild(btn);
+        });
+    }
+
+    function processAnswer(choice, correct) {
+        const msg = document.getElementById('msg');
+        const buttons = document.querySelectorAll('#options-area button');
+        buttons.forEach(b => b.disabled = true); // قفل الأزرار
+
+        if (choice === correct) {
+            totalScore += 10;
+            msg.innerText = "رائع! +10 درجات ✨";
+            msg.style.color = "var(--primary)";
+        } else {
+            msg.innerText = `خطأ! الإجابة: ${correct} 💀`;
+            msg.style.color = "var(--error)";
+        }
+
+        // انتقال تلقائي سريع للسؤال التالي
+        setTimeout(() => {
+            currentIdx++;
+            if (currentIdx < 10) {
+                renderQuestion();
+            } else {
+                finishGame();
+            }
+        }, 1100);
+    }
+
+    function finishGame() {
+        const card = document.getElementById('main-card');
+        let rank = "";
+        if(totalScore === 100) rank = "أنت أسطورة مطلقة! 👑";
+        else if(totalScore >= 70) rank = "أداء ممتاز جداً! 🔥";
+        else rank = "حاول مجدداً لتصبح أفضل! 🌀";
+
+        card.innerHTML = `
+            <div class="fade-in">
+                <h1>النتيجة النهائية</h1>
+                <p>${rank}</p>
+                <div class="score-display">${totalScore}/100</div>
+                <button onclick="location.reload()" style="width:100%">إعادة التحدي 🔄</button>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
